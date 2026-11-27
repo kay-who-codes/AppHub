@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Browse and launch apps by Kay Who Codes.">
+  <title>AppHub</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Geist, Inter, system-ui, sans-serif;
+      background: #101116;
+      color: #f3f3f7;
+      --muted: #a9aab8;
+      --border: #30313d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top left, #252136, transparent 56rem);
+    }
+
+    main {
+      width: min(100% - 3rem, 74rem);
+      margin: auto;
+      padding: clamp(2.5rem, 8vw, 6rem) 0;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      letter-spacing: -.085em;
+      line-height: .95;
+    }
+
+    h1 span { color: #c8b8ff; }
+    .search { width: min(100%, 20rem); }
+
+    label {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    input {
+      width: 100%;
+      padding: .75rem .9rem;
+      border: 1px solid #454557;
+      border-radius: .65rem;
+      background: #14151c;
+      color: inherit;
+      font: inherit;
+    }
+
+    input::placeholder { color: var(--muted); }
+
+    #status {
+      margin: 1rem 0;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .category {
+      min-width: 0;
+      padding: .85rem;
+      border: 1px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: .9rem;
+      background: #15161e;
+    }
+
+    .category[data-category="game"] { --accent: #ff9cca; }
+    .category[data-category="tool"] { --accent: #93c9ff; }
+    .category[data-category="other"] { --accent: #8ce4b7; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      padding: .35rem .3rem .85rem;
+      color: var(--accent);
+    }
+
+    h2, h3 { font-size: 1rem; font-weight: 650; }
+    h3 { overflow-wrap: anywhere; }
+    .count, .rating, .empty { color: var(--muted); font-size: .875rem; }
+    .count { font-variant-numeric: tabular-nums; }
+    .cards { display: grid; gap: .65rem; }
+
+    .card {
+      padding: .9rem;
+      border: 1px solid #343544;
+      border-radius: .65rem;
+      background: #1e202a;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-top: .65rem;
+    }
+
+    .empty {
+      padding: 1.15rem .9rem;
+      border: 1px dashed #3e4050;
+      border-radius: .65rem;
+    }
+
+    .launch {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .35rem .8rem;
+      border-radius: .5rem;
+      background: var(--accent);
+      color: #17141c;
+      font-size: .875rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .launch:hover { background: #f3f3f7; }
+    :focus-visible { outline: 2px solid #d0c1ff; outline-offset: 3px; }
+
+    @media (max-width: 52rem) {
+      .columns { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 30rem) {
+      main { width: calc(100% - 2rem); }
+      .search { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>App<span>Hub</span></h1>
+      <div class="search">
+        <label for="search">Search apps</label>
+        <input id="search" type="search" placeholder="Search by name or keyword"
+               autocomplete="off" disabled>
+      </div>
+    </header>
+
+    <p id="status" role="status">Loading apps…</p>
+    <noscript>Enable JavaScript to browse the app catalogue.</noscript>
+    <div id="catalogue" class="columns"></div>
+
+    <template id="category">
+      <section class="category">
+        <div class="category-header">
+          <h2></h2>
+          <span class="count"></span>
+        </div>
+        <div class="cards"></div>
+      </section>
+    </template>
+
+    <template id="card">
+      <article class="card">
+        <h3></h3>
+        <div class="card-footer">
+          <span class="rating"></span>
+          <a class="launch" target="_blank" rel="noopener">Launch</a>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <script>
+    const categories = [
+      ["game", "Games"],
+      ["tool", "Tools"],
+      ["other", "Other"],
+    ];
+
+    const search = document.querySelector("#search");
+    const status = document.querySelector("#status");
+    const catalogue = document.querySelector("#catalogue");
+    const categoryTemplate = document.querySelector("#category");
+    const cardTemplate = document.querySelector("#card");
+
+    function createCard(app) {
+      const card = cardTemplate.content.cloneNode(true);
+      card.querySelector("h3").textContent = app.name;
+      card.querySelector(".rating").textContent =
+        app.rating === null ? "Unrated" : `${app.rating} / 10`;
+
+      const link = card.querySelector(".launch");
+      link.href = app.url;
+      link.setAttribute("aria-label", `Launch ${app.name} (opens in a new tab)`);
+      return card;
+    }
+
+    function render(apps) {
+      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = apps.filter(app => {
+        const keywords = [app.name, ...app.tags].join(" ").toLowerCase();
+        return terms.every(term => keywords.includes(term));
+      });
+
+      status.textContent = `${matches.length} ${matches.length === 1 ? "app" : "apps"}`;
+
+      const columns = categories.map(([key, label]) => {
+        const category = categoryTemplate.content.cloneNode(true);
+        const section = category.querySelector("section");
+        const heading = section.querySelector("h2");
+        const cards = section.querySelector(".cards");
+        const appsInCategory = matches.filter(app => app.category === key);
+
+        section.dataset.category = key;
+        heading.id = `${key}-heading`;
+        heading.textContent = label;
+        section.setAttribute("aria-labelledby", heading.id);
+        section.querySelector(".count").textContent = appsInCategory.length;
+
+        if (appsInCategory.length) {
+          cards.append(...appsInCategory.map(createCard));
+        } else {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = terms.length ? "No matching apps" : "No apps yet";
+          cards.append(empty);
+        }
+
+        return category;
+      });
+
+      catalogue.replaceChildren(...columns);
+    }
+
+    async function loadCatalogue() {
+      try {
+        const response = await fetch("./apps.json");
+        if (!response.ok) throw new Error("Catalogue request failed");
+
+        const apps = await response.json();
+        render(apps);
+        search.disabled = false;
+        search.addEventListener("input", () => render(apps));
+      } catch (error) {
+        status.textContent = "Couldn’t load the app catalogue. Refresh the page to try again.";
+        console.error(error);
+      }
+    }
+
+    loadCatalogue();
+  </script>
+</body>
+</html>
