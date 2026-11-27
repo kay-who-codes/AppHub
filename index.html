@@ -207,17 +207,42 @@
     const categoryTemplate = document.querySelector("#category");
     const cardTemplate = document.querySelector("#card");
 
-    function createCard(app) {
-      const card = cardTemplate.content.cloneNode(true);
-      card.querySelector("h3").textContent = app.name;
-      card.querySelector(".rating").textContent =
-        app.rating === null ? "Unrated" : `${app.rating} / 10`;
+function getRepoUrl(app) {
+  if (app.repo) return app.repo;
 
-      const link = card.querySelector(".launch");
-      link.href = app.url;
-      link.setAttribute("aria-label", `Launch ${app.name} (opens in a new tab)`);
-      return card;
-    }
+  const url = new URL(app.url);
+  if (url.hostname === "github.com") return url.href;
+
+  const suffix = ".github.io";
+  if (!url.hostname.endsWith(suffix)) return null;
+
+  const owner = url.hostname.slice(0, -suffix.length);
+  const project = url.pathname.split("/").filter(Boolean)[0];
+  const repository = project || url.hostname;
+  return `https://github.com/${owner}/${repository}`;
+}
+
+function createCard(app) {
+  const card = cardTemplate.content.cloneNode(true);
+  card.querySelector("h3").textContent = app.name;
+  card.querySelector(".rating").textContent =
+    app.rating === null ? "Unrated" : `${app.rating} / 10`;
+
+  const launch = card.querySelector(".launch");
+  launch.href = app.url;
+  launch.setAttribute("aria-label", `Launch ${app.name} (opens in a new tab)`);
+
+  const repo = card.querySelector(".repo");
+  const repoUrl = getRepoUrl(app);
+  if (repoUrl) {
+    repo.href = repoUrl;
+    repo.setAttribute("aria-label", `Open ${app.name} repository (opens in a new tab)`);
+  } else {
+    repo.remove();
+  }
+
+  return card;
+}
 
     function render(apps) {
       const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
