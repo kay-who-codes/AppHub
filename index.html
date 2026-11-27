@@ -148,6 +148,23 @@
     .launch:hover { background: #f3f3f7; }
     :focus-visible { outline: 2px solid #d0c1ff; outline-offset: 3px; }
 
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    
+    .repo {
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+    }
+    
+    .repo:hover {
+      background: var(--accent);
+      color: #17141c;
+    }
+
     @media (max-width: 52rem) {
       .columns { grid-template-columns: 1fr; }
     }
@@ -188,7 +205,10 @@
         <h3></h3>
         <div class="card-footer">
           <span class="rating"></span>
-          <a class="launch" target="_blank" rel="noopener">Launch</a>
+          <div class="card-actions">
+            <a class="launch" target="_blank" rel="noopener">Launch</a>
+            <a class="launch repo" target="_blank" rel="noopener">Repo</a>
+          </div>
         </div>
       </article>
     </template>
