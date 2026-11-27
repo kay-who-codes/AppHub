@@ -41,6 +41,9 @@
     "tags": ["games", "library", "collection"],
     "rating": 8
   },
+
+
+  
   {
     "name": "MoneyTime Converter",
     "url": "https://kay-who-codes.github.io/MoneyTime-Converter/",
@@ -68,6 +71,15 @@
     "category": "tool",
     "tags": ["drinks", "price", "value"],
     "rating": 7
+  },
+
+
+  {
+    "name": "AppHub",
+    "url": "https://kay-who-codes.github.io/AppHub/",
+    "category": "other",
+    "tags": ["kay", "homemade"],
+    "rating": 5
   },
   {
     "name": "Globalist Hub",
