@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Ultimate Drinking Cards",
+    "url": "https://kay-who-codes.github.io/Ultimate-Drinking-Cards/",
+    "category": "game",
+    "tags": ["cards", "drinking", "party"],
+    "rating": 10
+  },
+  {
+    "name": "Decks of Indecency",
+    "url": "https://kay-who-codes.github.io/Decks-of-Indecency/",
+    "category": "game",
+    "tags": ["cards", "party", "humour"],
+    "rating": 10
+  },
+  {
+    "name": "QuipMaster",
+    "url": "https://kay-who-codes.github.io/QuipMaster/",
+    "category": "game",
+    "tags": ["quips", "party", "humour"],
+    "rating": 6
+  },
+  {
+    "name": "Game List",
+    "url": "https://github.com/kay-who-codes/Game-List",
+    "category": "game",
+    "tags": ["games", "list", "catalogue"],
+    "rating": 9
+  },
+  {
+    "name": "Dope Inventions",
+    "url": "https://kay-who-codes.github.io/Dope-Inventions/",
+    "category": "game",
+    "tags": ["inventions", "creativity", "ideas"],
+    "rating": 7
+  },
+  {
+    "name": "Gamebois n Gals Game Library",
+    "url": "https://kay-who-codes.github.io/Gamebois-n-Gals-Game-Library/",
+    "category": "game",
+    "tags": ["games", "library", "collection"],
+    "rating": 8
+  },
+  {
+    "name": "MoneyTime Converter",
+    "url": "https://kay-who-codes.github.io/MoneyTime-Converter/",
+    "category": "tool",
+    "tags": ["money", "time", "calculator", "conversion"],
+    "rating": 7
+  },
+  {
+    "name": "Glasgow Sun Compass",
+    "url": "https://github.com/kay-who-codes/Glasgow-Sun-Compass",
+    "category": "tool",
+    "tags": ["glasgow", "sun", "sunlight", "compass"],
+    "rating": 7
+  },
+  {
+    "name": "Packing List",
+    "url": "https://kay-who-codes.github.io/Packing-List/",
+    "category": "tool",
+    "tags": ["travel", "packing", "checklist"],
+    "rating": 7
+  },
+  {
+    "name": "Pour Value",
+    "url": "https://kay-who-codes.github.io/Pour-Value/",
+    "category": "tool",
+    "tags": ["drinks", "price", "value"],
+    "rating": 7
+  },
+  {
+    "name": "Globalist Hub",
+    "url": "https://kay-who-codes.github.io/Globalist-Hub/",
+    "category": "other",
+    "tags": ["global", "international"],
+    "rating": 5
+  },
+  {
+    "name": "Evidence Repository",
+    "url": "https://kay-who-codes.github.io/Evidence-Repository/",
+    "category": "other",
+    "tags": ["evidence", "archive", "references"],
+    "rating": 8
+  }
+]
